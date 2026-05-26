@@ -1,0 +1,240 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --subtext: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --pink: #ec4899;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --shadow: 0 8px 25px rgba(0,0,0,0.08);
+    --radius: 18px;
+}
+
+body {
+    font-family: 'Space Mono', monospace;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* HEADER */
+h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    color: var(--text);
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--subtext);
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* LAYOUT */
+.layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* PROFILE CARD */
+#profile-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+/* Highlight class */
+#profile-card.highlighted {
+    background: #fef9c3;
+    border-color: #facc15;
+}
+
+/* Dark mode */
+#profile-card.dark-mode {
+    background: #1e293b;
+    color: white;
+}
+
+#profile-card.dark-mode #student-bio {
+    color: #cbd5e1;
+}
+
+/* PROFILE IMAGE */
+#profile-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid var(--accent);
+    margin-bottom: 18px;
+    transition: all 0.3s ease;
+}
+
+#profile-photo.rounded {
+    border-radius: 50%;
+}
+
+#profile-photo.shadow {
+    box-shadow: 0 10px 25px rgba(37,99,235,0.35);
+    transform: scale(1.03);
+}
+
+/* TEXT */
+#student-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+#student-bio {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--subtext);
+    margin-bottom: 20px;
+}
+
+#student-bio strong {
+    color: var(--pink);
+}
+
+/* INPUT */
+.nickname-row {
+    margin-bottom: 20px;
+}
+
+#nickname-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    outline: none;
+    font-family: inherit;
+}
+
+#nickname-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* SKILLS */
+#skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#skills-list span {
+    background: #eff6ff;
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* RIGHT PANEL */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.section-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.section-header {
+    background: #f8fafc;
+    padding: 12px 18px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+}
+
+/* BUTTONS */
+.btn-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px;
+}
+
+button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: bold;
+    background: #e2e8f0;
+    color: var(--text);
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+button.accent {
+    background: var(--pink);
+    color: white;
+}
+
+button.teal {
+    background: var(--accent);
+    color: white;
+}
+
+button.gold {
+    background: var(--gold);
+    color: white;
+}
+
+/* OUTPUT */
+#output-box {
+    border: 1px solid var(--border);
+}
+
+#output {
+    padding: 18px;
+    min-height: 60px;
+    font-size: 0.85rem;
+    color: var(--text);
+    background: #f8fafc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
